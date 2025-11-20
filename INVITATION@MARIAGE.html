@@ -1,0 +1,415 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Mariage de Matthieu & Chatty - 28 Décembre 2025</title>
+    <style>
+        /* Styles généraux */
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Georgia', serif;
+        }
+        
+        body {
+            background: linear-gradient(rgba(0, 0, 0, 0.5), rgba(0, 0, 0, 0.5)), 
+                        url('https://images.unsplash.com/photo-1465495976277-4387d4b0e4a6?ixlib=rb-1.2.1&auto=format&fit=crop&w=1350&q=80') no-repeat center center fixed;
+            background-size: cover;
+            color: #fff;
+            line-height: 1.6;
+        }
+        
+        .container {
+            max-width: 800px;
+            margin: 0 auto;
+            padding: 20px;
+        }
+        
+        /* En-tête */
+        header {
+            text-align: center;
+            padding: 40px 0;
+            background-color: rgba(0, 0, 0, 0.6);
+            border-radius: 10px;
+            margin-bottom: 30px;
+        }
+        
+        h1 {
+            font-size: 2.5rem;
+            margin-bottom: 10px;
+            color: #f8e1f4;
+            text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.5);
+        }
+        
+        .subtitle {
+            font-size: 1.2rem;
+            font-style: italic;
+            color: #e6d7e3;
+        }
+        
+        .date {
+            font-size: 1.5rem;
+            margin: 15px 0;
+            color: #ffeb3b;
+        }
+        
+        /* Section programme */
+        .program-section {
+            background-color: rgba(255, 255, 255, 0.1);
+            backdrop-filter: blur(10px);
+            padding: 25px;
+            border-radius: 10px;
+            margin-bottom: 30px;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.3);
+        }
+        
+        .program-item {
+            display: flex;
+            margin-bottom: 15px;
+            padding-bottom: 15px;
+            border-bottom: 1px dashed rgba(255, 255, 255, 0.3);
+        }
+        
+        .program-time {
+            font-weight: bold;
+            min-width: 100px;
+            color: #ffeb3b;
+        }
+        
+        .program-details h3 {
+            margin-bottom: 5px;
+            color: #f8e1f4;
+        }
+        
+        /* Formulaire de connexion */
+        .login-section {
+            background-color: rgba(255, 255, 255, 0.1);
+            backdrop-filter: blur(10px);
+            padding: 30px;
+            border-radius: 10px;
+            margin-bottom: 30px;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.3);
+        }
+        
+        .form-group {
+            margin-bottom: 20px;
+        }
+        
+        label {
+            display: block;
+            margin-bottom: 8px;
+            font-weight: bold;
+        }
+        
+        input[type="text"] {
+            width: 100%;
+            padding: 12px;
+            border: none;
+            border-radius: 5px;
+            background-color: rgba(255, 255, 255, 0.9);
+            font-size: 1rem;
+        }
+        
+        button {
+            background-color: #d4a5b5;
+            color: white;
+            border: none;
+            padding: 12px 25px;
+            border-radius: 5px;
+            cursor: pointer;
+            font-size: 1rem;
+            font-weight: bold;
+            transition: background-color 0.3s;
+        }
+        
+        button:hover {
+            background-color: #c895a5;
+        }
+        
+        /* Section des cadeaux (cachée initialement) */
+        .gifts-section {
+            display: none;
+            background-color: rgba(255, 255, 255, 0.1);
+            backdrop-filter: blur(10px);
+            padding: 30px;
+            border-radius: 10px;
+            margin-bottom: 30px;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.3);
+        }
+        
+        .guest-info {
+            margin-bottom: 20px;
+            padding-bottom: 15px;
+            border-bottom: 1px solid rgba(255, 255, 255, 0.3);
+        }
+        
+        h2 {
+            margin-bottom: 20px;
+            color: #f8e1f4;
+        }
+        
+        .gift-list {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(200px, 1fr));
+            gap: 15px;
+            margin-bottom: 20px;
+        }
+        
+        .gift-item {
+            background-color: rgba(255, 255, 255, 0.15);
+            padding: 15px;
+            border-radius: 8px;
+            cursor: pointer;
+            transition: all 0.3s;
+        }
+        
+        .gift-item:hover {
+            background-color: rgba(255, 255, 255, 0.25);
+            transform: translateY(-3px);
+        }
+        
+        .gift-item.selected {
+            background-color: rgba(212, 165, 181, 0.6);
+            border: 2px solid #d4a5b5;
+        }
+        
+        .gift-name {
+            font-weight: bold;
+            margin-bottom: 5px;
+        }
+        
+        .gift-price {
+            font-size: 0.9rem;
+            color: #e6d7e3;
+        }
+        
+        .confirmation-section {
+            margin-top: 20px;
+            text-align: center;
+        }
+        
+        /* Message de confirmation */
+        .confirmation-message {
+            display: none;
+            background-color: rgba(255, 255, 255, 0.1);
+            backdrop-filter: blur(10px);
+            padding: 30px;
+            border-radius: 10px;
+            text-align: center;
+            margin-bottom: 30px;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.3);
+        }
+        
+        /* Pied de page */
+        footer {
+            text-align: center;
+            padding: 20px 0;
+            color: #e6d7e3;
+            font-size: 0.9rem;
+        }
+        
+        /* Responsive */
+        @media (max-width: 600px) {
+            .gift-list {
+                grid-template-columns: 1fr;
+            }
+            
+            h1 {
+                font-size: 2rem;
+            }
+            
+            .program-item {
+                flex-direction: column;
+            }
+            
+            .program-time {
+                margin-bottom: 5px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <header>
+            <h1>Matthieu & Chatty</h1>
+            <p class="date">28 Décembre 2025</p>
+            <p class="subtitle">Unis pour la vie</p>
+        </header>
+        
+        <section class="program-section">
+            <h2>Programme de la journée</h2>
+            <div class="program-item">
+                <div class="program-time">13H00</div>
+                <div class="program-details">
+                    <h3>Célébration du Mariage</h3>
+                    <p>Messe à la Paroisse Saint Luc</p>
+                </div>
+            </div>
+            <div class="program-item">
+                <div class="program-time">20H30</div>
+                <div class="program-details">
+                    <h3>Soirée Dansante</h3>
+                    <p>Réception au chapiteau "LA COLOMBE" de Macampagne</p>
+                    <p><em>Sur avenue Macampagne, derrière la station ML et avant la place commerciale</em></p>
+                </div>
+            </div>
+        </section>
+        
+        <section class="login-section" id="loginSection">
+            <h2>Accédez à votre invitation</h2>
+            <p>Veuillez entrer votre nom pour accéder à votre invitation personnalisée et à notre liste de cadeaux.</p>
+            <div class="form-group">
+                <label for="guestName">Votre nom complet</label>
+                <input type="text" id="guestName" placeholder="Ex: Marie Dupont">
+            </div>
+            <button id="loginBtn">Accéder à l'invitation</button>
+        </section>
+        
+        <section class="gifts-section" id="giftsSection">
+            <div class="guest-info">
+                <h2>Bonjour, <span id="displayName"></span> !</h2>
+                <p>Nous sommes ravis de vous compter parmi nos invités. Avant de confirmer votre présence, merci de sélectionner un cadeau dans la liste ci-dessous.</p>
+            </div>
+            
+            <h3>Notre liste de cadeaux</h3>
+            <div class="gift-list" id="giftList">
+                <!-- Les cadeaux seront ajoutés dynamiquement -->
+            </div>
+            
+            <div class="confirmation-section">
+                <button id="confirmBtn" disabled>Confirmer ma présence</button>
+            </div>
+        </section>
+        
+        <section class="confirmation-message" id="confirmationMessage">
+            <h2>Merci pour votre confirmation !</h2>
+            <p>Votre présence nous honore et nous avons bien noté votre choix de cadeau.</p>
+            <p>Nous avons hâte de vous voir le 28 Décembre 2025 !</p>
+        </section>
+        
+        <footer>
+            <p>Pour toute question, contactez-nous à matthieu.chatty.mariage@example.com</p>
+        </footer>
+    </div>
+
+    <script>
+        // Liste des invités (en situation réelle, cela viendrait d'une base de données)
+        const guests = [
+            "Marie Dupont", 
+            "Jean Martin", 
+            "Sophie Leroy", 
+            "Pierre Moreau", 
+            "Lucie Bernard",
+            "Antoine Petit",
+            "Camille Roux",
+            "Nicolas Blanc",
+            "Élise Laurent",
+            "Thomas Gauthier",
+            "Julie Morel",
+            "David Lefebvre"
+        ];
+        
+        // Liste des cadeaux
+        const gifts = [
+            { id: 1, name: "Service à thé en porcelaine", price: "85€" },
+            { id: 2, name: "Couverts en argent", price: "120€" },
+            { id: 3, name: "Cocotte en fonte", price: "150€" },
+            { id: 4, name: "Machine à café", price: "180€" },
+            { id: 5, name: "Set de casseroles", price: "200€" },
+            { id: 6, name: "Robot culinaire", price: "220€" },
+            { id: 7, name: "Vase en cristal", price: "90€" },
+            { id: 8, name: "Couverture en laine", price: "70€" },
+            { id: 9, name: "Set de serviettes de bain", price: "60€" },
+            { id: 10, name: "Bon d'achat pour notre voyage de noces", price: "Montant libre" }
+        ];
+        
+        // Éléments DOM
+        const loginSection = document.getElementById('loginSection');
+        const giftsSection = document.getElementById('giftsSection');
+        const confirmationMessage = document.getElementById('confirmationMessage');
+        const guestNameInput = document.getElementById('guestName');
+        const displayName = document.getElementById('displayName');
+        const giftList = document.getElementById('giftList');
+        const loginBtn = document.getElementById('loginBtn');
+        const confirmBtn = document.getElementById('confirmBtn');
+        
+        let selectedGiftId = null;
+        
+        // Gestion de la connexion
+        loginBtn.addEventListener('click', function() {
+            const guestName = guestNameInput.value.trim();
+            
+            if (guestName === '') {
+                alert('Veuillez entrer votre nom.');
+                return;
+            }
+            
+            // Vérifier si le nom est dans la liste des invités
+            if (guests.includes(guestName)) {
+                displayName.textContent = guestName;
+                loginSection.style.display = 'none';
+                giftsSection.style.display = 'block';
+                
+                // Afficher la liste des cadeaux
+                renderGifts();
+            } else {
+                alert('Désolé, votre nom ne figure pas sur notre liste d\'invités. Veuillez vérifier l\'orthographe ou nous contacter.');
+            }
+        });
+        
+        // Rendu de la liste des cadeaux
+        function renderGifts() {
+            giftList.innerHTML = '';
+            
+            gifts.forEach(gift => {
+                const giftElement = document.createElement('div');
+                giftElement.className = 'gift-item';
+                giftElement.dataset.id = gift.id;
+                
+                giftElement.innerHTML = `
+                    <div class="gift-name">${gift.name}</div>
+                    <div class="gift-price">${gift.price}</div>
+                `;
+                
+                giftElement.addEventListener('click', function() {
+                    // Désélectionner tous les cadeaux
+                    document.querySelectorAll('.gift-item').forEach(item => {
+                        item.classList.remove('selected');
+                    });
+                    
+                    // Sélectionner le cadeau cliqué
+                    this.classList.add('selected');
+                    selectedGiftId = gift.id;
+                    
+                    // Activer le bouton de confirmation
+                    confirmBtn.disabled = false;
+                });
+                
+                giftList.appendChild(giftElement);
+            });
+        }
+        
+        // Gestion de la confirmation
+        confirmBtn.addEventListener('click', function() {
+            if (selectedGiftId) {
+                const selectedGift = gifts.find(gift => gift.id === selectedGiftId);
+                
+                // En situation réelle, on enverrait ces données à un serveur
+                console.log(`Invité: ${displayName.textContent}, Cadeau sélectionné: ${selectedGift.name}`);
+                
+                giftsSection.style.display = 'none';
+                confirmationMessage.style.display = 'block';
+            }
+        });
+        
+        // Permettre la connexion avec la touche Entrée
+        guestNameInput.addEventListener('keyup', function(event) {
+            if (event.key === 'Enter') {
+                loginBtn.click();
+            }
+        });
+    </script>
+</body>
+</html>
